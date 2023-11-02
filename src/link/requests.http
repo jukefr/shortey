@@ -1,0 +1,15 @@
+### Create a link
+POST http://localhost:3000/link
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZXhhbXBsZUBleGFtcGxlLmNvbSIsImlhdCI6MTY5ODkzMTU0NSwiZXhwIjoxNjk4OTMyNDQ1fQ.9YnsMoHsaAa9oiEIBKwBLqMQbuD7AIB6Gufy4IR8Q2c
+
+{
+  "url": "https://google.com"
+}
+
+### Get a link
+GET http://localhost:3000/link/1aa4ee23
+
+### Deletea link
+DELETE http://localhost:3000/link/1aa4ee23
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZXhhbXBsZUBleGFtcGxlLmNvbSIsImlhdCI6MTY5ODkzMTU0NSwiZXhwIjoxNjk4OTMyNDQ1fQ.9YnsMoHsaAa9oiEIBKwBLqMQbuD7AIB6Gufy4IR8Q2c

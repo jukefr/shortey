@@ -19,9 +19,9 @@ import { CreateLinkDto } from './dto';
 export class LinkController {
   constructor(private linkService: LinkService) {}
 
-  @Get(':id')
-  public async getLink(@Param('id', ParseIntPipe) linkId: number) {
-    return this.linkService.getLink(linkId);
+  @Get(':short')
+  public async getLink(@Param('short') linkShort: string) {
+    return this.linkService.getLink(linkShort);
   }
 
   @UseGuards(JwtGuard)
@@ -35,11 +35,11 @@ export class LinkController {
 
   @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(JwtGuard)
-  @Delete(':id')
+  @Delete(':short')
   public async deleteLink(
     @GetUser('id') userId: number,
-    @Param('id', ParseIntPipe) linkId: number,
+    @Param('short') linkShort: string,
   ) {
-    return this.linkService.deleteLink(userId, linkId);
+    return this.linkService.deleteLink(userId, linkShort);
   }
 }

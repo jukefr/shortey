@@ -119,7 +119,7 @@ describe('AppController (e2e)', () => {
             Authorization: 'Bearer $S{access_token}',
           })
           .expectStatus(201)
-          .stores('link_id', 'id');
+          .stores('link_short', 'short');
       });
     });
     describe('Get', () => {
@@ -129,14 +129,14 @@ describe('AppController (e2e)', () => {
       it('should be able to get a link', () => {
         return pactum
           .spec()
-          .get('/link/$S{link_id}')
+          .get('/link/$S{link_short}')
           .expectStatus(200)
           .expectBodyContains(link.url);
       });
     });
     describe('Delete', () => {
       it('should fail with no token', () => {
-        return pactum.spec().delete('/link/$S{link_id}').expectStatus(401);
+        return pactum.spec().delete('/link/$S{link_short}').expectStatus(401);
       });
       it('should fail if not owned by same user', async () => {
         await pactum
@@ -149,7 +149,7 @@ describe('AppController (e2e)', () => {
           .stores('another_token', 'access_token');
         return pactum
           .spec()
-          .delete('/link/$S{link_id}')
+          .delete('/link/$S{link_short}')
           .withHeaders({
             Authorization: 'Bearer $S{another_token}',
           })
@@ -158,7 +158,7 @@ describe('AppController (e2e)', () => {
       it('should be able to delete a link', () => {
         return pactum
           .spec()
-          .delete('/link/$S{link_id}')
+          .delete('/link/$S{link_short}')
           .withHeaders({
             Authorization: 'Bearer $S{access_token}',
           })
