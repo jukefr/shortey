@@ -1,0 +1,3 @@
+### Get Current User
+GET http://localhost:3000/user/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZXhhbXBsZUBleGFtcGxlLmNvbSIsImlhdCI6MTY5ODkyNzc0OSwiZXhwIjoxNjk4OTI4NjQ5fQ.cBv4VUBxBtjfa-o5cvuxKk5dZ0IVa1xi0GCbIGorkGA
