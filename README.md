@@ -4,6 +4,8 @@ a link shortening service made in NestJS with Prisma
 ### Deployment
 Available on https://shortey.paas.juke.fr/
 
+A quick frontend demo is available here https://codeberg.org/juke/shortey-front
+
 ### Usage
 Not really any docs yet, check out `test/app.e2e-spec.ts` and `requests.http` files.
 
