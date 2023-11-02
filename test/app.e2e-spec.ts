@@ -97,6 +97,19 @@ describe('AppController (e2e)', () => {
 
   describe('Link', () => {
     describe('Create', () => {
+      it('should fail with no token', () => {
+        return pactum.spec().post('/link').withBody(link).expectStatus(401);
+      });
+      it('should fail with bad body', () => {
+        return pactum
+          .spec()
+          .post('/link')
+          .withBody({})
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(400);
+      });
       it('should be able to create a link', () => {
         return pactum
           .spec()
@@ -110,6 +123,9 @@ describe('AppController (e2e)', () => {
       });
     });
     describe('Get', () => {
+      it('should fail if it doesnt exist', () => {
+        return pactum.spec().get('/link/0').expectStatus(404);
+      });
       it('should be able to get a link', () => {
         return pactum
           .spec()
@@ -119,6 +135,26 @@ describe('AppController (e2e)', () => {
       });
     });
     describe('Delete', () => {
+      it('should fail with no token', () => {
+        return pactum.spec().delete('/link/$S{link_id}').expectStatus(401);
+      });
+      it('should fail if not owned by same user', async () => {
+        await pactum
+          .spec()
+          .post('/auth/signup')
+          .withBody({
+            email: 'anotheruser@example.com',
+            password: '123456',
+          })
+          .stores('another_token', 'access_token');
+        return pactum
+          .spec()
+          .delete('/link/$S{link_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{another_token}',
+          })
+          .expectStatus(403);
+      });
       it('should be able to delete a link', () => {
         return pactum
           .spec()
