@@ -9,6 +9,7 @@ async function bootstrap() {
       whitelist: true, // ! prevents injecting random values
     }),
   );
+  app.enableCors();
   await app.listen(3000);
 }
 bootstrap();
