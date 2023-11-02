@@ -15,8 +15,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  email String
+  email String @unique
   hash  String
+
+  links Link[]
 }
 
 model Link {
@@ -24,7 +26,8 @@ model Link {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  title       String
-  description String?
-  url         String
+  url String
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
 }
