@@ -27,7 +27,7 @@ model Link {
   updatedAt DateTime @updatedAt
 
   url   String
-  short String
+  short String @unique
 
   userId Int
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
