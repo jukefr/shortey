@@ -1,6 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import * as request from 'supertest';
 import { AppModule } from './../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 import * as pactum from 'pactum';
@@ -40,6 +39,10 @@ describe('AppController (e2e)', () => {
     password: '123456',
   };
 
+  const link = {
+    url: 'https://google.com',
+  };
+
   describe('Auth', () => {
     describe('Signup', () => {
       it('should fail on bad body', () => {
@@ -62,7 +65,7 @@ describe('AppController (e2e)', () => {
       it('should fail on bad body', () => {
         return pactum.spec().post('/auth/login').withBody({}).expectStatus(400);
       });
-      it('should be able to sign up', () => {
+      it('should be able to login', () => {
         return pactum
           .spec()
           .post('/auth/login')
@@ -73,6 +76,7 @@ describe('AppController (e2e)', () => {
       });
     });
   });
+
   describe('User', () => {
     describe('Me', () => {
       it('should fail with no token', () => {
@@ -87,6 +91,42 @@ describe('AppController (e2e)', () => {
           })
           .expectStatus(200)
           .expectBodyContains(user.email);
+      });
+    });
+  });
+
+  describe('Link', () => {
+    describe('Create', () => {
+      it('should be able to create a link', () => {
+        return pactum
+          .spec()
+          .post('/link')
+          .withBody(link)
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(201)
+          .stores('link_id', 'id');
+      });
+    });
+    describe('Get', () => {
+      it('should be able to get a link', () => {
+        return pactum
+          .spec()
+          .get('/link/$S{link_id}')
+          .expectStatus(200)
+          .expectBodyContains(link.url);
+      });
+    });
+    describe('Delete', () => {
+      it('should be able to delete a link', () => {
+        return pactum
+          .spec()
+          .delete('/link/$S{link_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(204);
       });
     });
   });
