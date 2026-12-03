@@ -1,5 +1,6 @@
-# [shortey](https://codeberg.org/juke/shortey)
-a link shortening service made in NestJS with Prisma
+# shortey
+
+Backend API for a URL shortener built with NestJS, Prisma, and PostgreSQL. Pairs with the [shortey-front](https://github.com/jukefr/shortey-front) Next.js frontend.
 
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
@@ -7,45 +8,40 @@ a link shortening service made in NestJS with Prisma
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](https://github.com/jukefr/shortey/blob/main/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
-### Deployment
-Available on https://shortey.paas.juke.fr/
+## What it does
 
-A quick frontend demo is available here https://codeberg.org/juke/shortey-front
+- User signup and JWT authentication (`src/auth/`, `src/user/`).
+- Create, look up, and delete short links (`src/link/`).
+- PostgreSQL persistence managed through Prisma (`prisma/schema.prisma`).
 
-### Usage
-Not really any docs yet, check out `test/app.e2e-spec.ts` and `requests.http` files.
+## API routes
 
-### Prisma
-```bash
-$ npx prisma migrate dev # Generates the migration
-# Also applies a 
-# $ prisma generate
-# which will create the corresponding type annotations for our schema to use in TS
-```
+- `POST /auth/signup`, `POST /auth/signin`
+- `GET /users/me` (JWT required)
+- `GET /link/:short`
+- `POST /link`, `DELETE /link/:id` (JWT required)
 
-```bash
-$ npx prisma studio # Explore the database on http://localhost:5555
-```
+See `test/app.e2e-spec.ts` for full request and response payloads.
 
-```bash
-$ npm run db:dev:recreate # Recreate db and apply migrations
-```
+## Run locally
 
-## Development
-
-To clone the repository locally:
+Requires Node.js and Docker (for PostgreSQL).
 
 ```bash
-$ git clone https://codeberg.org/juke/shortey.git
+git clone https://github.com/jukefr/shortey.git
+cd shortey
+npm install
+docker compose up -d dev-db
+npm run prisma:dev:migrate
+npm run start:dev
 ```
 
-## Contributing
+## Tests
 
-Feel free to contact via the email bellow with a patch or anything.
+```bash
+npm run test:e2e
+```
 
-### Issues
-Open new issues by mailing [issues+shortey@juke.fr](mailto:issues+shortey@juke.fr)
+## License
 
----
-beep boop
-
+AGPL-3.0-or-later. See [LICENSE](./LICENSE).
