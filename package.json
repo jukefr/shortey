@@ -4,7 +4,7 @@
   "description": "",
   "author": "",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-or-later",
   "scripts": {
     "prisma:dev:migrate": "dotenv -e .env.development -- prisma migrate dev",
     "prisma:migrate": "prisma migrate deploy",
